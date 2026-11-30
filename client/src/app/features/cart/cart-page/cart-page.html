@@ -5,11 +5,11 @@
     <p class="py-5">Dein Warenkorb ist leer.</p>
   } @else {
     <ul class="pt-3">
-      @for (item of cartService.items(); track item.product.id) {
+      @for (item of cartService.items(); track cartService.keyOf(item)) {
         <li class="flex gap-4 border-b border-surface py-4">
           <a routerLink="/produkt/{{ item.product.id }}" class="shrink-0">
             <img
-              [src]="item.product.imageUrl"
+              [src]="item.variant?.imageUrl ?? item.product.imageUrl"
               [alt]="item.product.name"
               class="size-20 sm:size-24 rounded-lg object-cover"
             />
@@ -20,10 +20,13 @@
               <a
                 routerLink="/produkt/{{ item.product.id }}"
                 class="hyphens-auto break-words font-semibold hover:text-brand"
-                >{{ item.product.name }}</a
-              >
+                >{{ item.product.name }}
+                @if (item.variant) {
+                  <span class="block text-sm font-normal">{{ item.variant.label }}</span>
+                }
+              </a>
               <button
-                (click)="cartService.remove(item.product.id)"
+                (click)="cartService.remove(cartService.keyOf(item))"
                 aria-label="Entfernen"
                 class="shrink-0 p-1 text-brand hover:text-brand-dark"
               >
@@ -38,7 +41,7 @@
             <div class="flex justify-between items-center">
               <div class="flex items-center border-2 border-surface rounded-lg">
                 <button
-                  (click)="cartService.decrease(item.product.id)"
+                  (click)="cartService.decrease(cartService.keyOf(item))"
                   aria-label="Weniger"
                   class="px-3 py-1 text-lg font-bold text-brand hover:text-brand-dark"
                 >
@@ -46,7 +49,7 @@
                 </button>
                 <span class="w-8 text-center">{{ item.quantity }}</span>
                 <button
-                  (click)="cartService.add(item.product)"
+                  (click)="cartService.add(item.product, item.variant)"
                   aria-label="Mehr"
                   class="px-3 py-1 text-lg font-bold text-brand hover:text-brand-dark"
                 >
@@ -54,7 +57,7 @@
                 </button>
               </div>
               <span class="font-bold">{{
-                (item.product.price ?? 0) * item.quantity | currency: 'EUR'
+                cartService.priceOf(item) * item.quantity | currency: 'EUR'
               }}</span>
             </div>
           </div>

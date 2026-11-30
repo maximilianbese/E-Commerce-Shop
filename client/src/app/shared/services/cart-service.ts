@@ -1,6 +1,7 @@
-import { computed, Service, signal, effect } from '@angular/core';
-import { Product } from '../models/product';
+import { computed, effect, Service, signal } from '@angular/core';
 import { CartItem } from '../models/cart-item';
+import { Product } from '../models/product';
+import { ProductVariant } from '../models/product-variant';
 
 const STORAGE_KEY = 'wohlfuehlatmosphaere.cart';
 
@@ -11,33 +12,45 @@ export class CartService {
   readonly count = computed(() => this.items().reduce((sum, item) => sum + item.quantity, 0));
 
   readonly total = computed(() =>
-    this.items().reduce((sum, item) => sum + (item.product.price ?? 0) * item.quantity, 0),
+    this.items().reduce((sum, item) => sum + this.priceOf(item) * item.quantity, 0),
   );
 
-  add(product: Product): void {
+  constructor() {
+    effect(() => localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items())));
+  }
+
+  keyOf(item: Pick<CartItem, 'product' | 'variant'>): string {
+    return item.variant ? `${item.product.id}:${item.variant.id}` : item.product.id;
+  }
+
+  priceOf(item: CartItem): number {
+    return item.variant?.price ?? item.product.price ?? 0;
+  }
+
+  add(product: Product, variant?: ProductVariant): void {
+    const key = this.keyOf({ product, variant });
+
     this.items.update((list) => {
-      const existing = list.find((item) => item.product.id === product.id);
+      const existing = list.find((item) => this.keyOf(item) === key);
 
       if (existing) {
         return list.map((item) =>
-          item.product.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+          this.keyOf(item) === key ? { ...item, quantity: item.quantity + 1 } : item,
         );
       }
 
-      return [...list, { product, quantity: 1 }];
+      return [...list, { product, variant, quantity: 1 }];
     });
   }
 
-  remove(productId: string): void {
-    this.items.update((list) => list.filter((item) => item.product.id !== productId));
+  remove(key: string): void {
+    this.items.update((list) => list.filter((item) => this.keyOf(item) !== key));
   }
 
-  decrease(productId: string): void {
+  decrease(key: string): void {
     this.items.update((list) =>
       list
-        .map((item) =>
-          item.product.id === productId ? { ...item, quantity: item.quantity - 1 } : item,
-        )
+        .map((item) => (this.keyOf(item) === key ? { ...item, quantity: item.quantity - 1 } : item))
         .filter((item) => item.quantity > 0),
     );
   }
@@ -52,9 +65,5 @@ export class CartService {
     } catch {
       return [];
     }
-  }
-
-  constructor() {
-    effect(() => localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items())));
   }
 }

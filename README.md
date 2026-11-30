@@ -6,9 +6,12 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 
 ## Funktionen
 
-- [x] Produktübersicht mit 173 Produkten im responsiven Raster
+- [x] Produktübersicht mit 174 Produkten im responsiven Raster
 - [x] Filter nach Kategorie (Kerzen, Raysin, Plotter), auch per Link (`/shop?kategorie=kerzen`)
-- [x] Produkt-Detailseite unter `/produkt/:id`
+- [x] Produkt-Detailseite unter `/produkt/:id` mit Maßen (Breite, Höhe, Länge, Durchmesser)
+- [x] Varianten mit eigenen Preisen, Bildern und Maßen (günstigste zuerst), im Warenkorb getrennt geführt
+- [x] Bildergalerie auf der Detailseite (Vorschaubilder zum Wechseln)
+- [x] Sanfte Übergänge zwischen den Seiten (View Transitions)
 - [x] Warenkorb mit Mengen (+ / −), Entfernen, Gesamtpreis und Anzeige im Header
 - [x] Produkte werden aus einer JSON-Datei geladen (später: vom Server)
 - [x] „Preis auf Anfrage“ für Produkte ohne Preis
@@ -16,7 +19,8 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 - [x] Startseite mit Begrüßung und Kategorie-Kacheln (führen gefiltert in den Shop)
 - [x] Fußzeile mit Impressum und Datenschutz (Inhalte folgen)
 - [x] Für Handys optimiert (2-Spalten-Raster, wischbare Filter, handyfreundliche Kasse)
-- [ ] Online-Demo
+- [x] Warenkorb bleibt nach dem Neuladen erhalten (localStorage)
+- [x] Online-Demo: https://wohlfuehlatmosphaere.maximilian-bese.de (wird bei jedem Push automatisch aktualisiert)
 - [ ] Backend (Node.js / Express + PostgreSQL)
 - [ ] Admin-Bereich zum Anlegen und Bearbeiten von Produkten
 - [ ] Bezahlung und Rechtstexte
@@ -42,6 +46,12 @@ ng serve -o
 ```
 
 Die Seite öffnet sich unter `http://localhost:4200`.
+
+## Veröffentlichung
+
+Bei jedem Push auf `main` baut GitHub Actions das Projekt (`.github/workflows/deploy.yml`) und lädt den Inhalt von `client/dist/client/browser/` per FTPS auf den Netcup-Webspace. Die Zugangsdaten liegen als Repository-Secrets (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`). Die `.htaccess` in `client/public/` leitet alle Adressen auf `index.html` um, damit Unterseiten auch nach dem Neuladen funktionieren.
+
+Die Demo ist per `noindex` von Suchmaschinen ausgeschlossen. Vor dem echten Start: `noindex` entfernen und Impressum und Datenschutz ausfüllen.
 
 ## Ordnerstruktur
 

@@ -8,7 +8,14 @@
       ><h2 class="hyphens-auto break-words text-lg sm:text-2xl font-heading text-brand-dark font-semibold">{{ product().name }}</h2></a
     >
 
-    @if (product().price !== null) {
+    @if (product().variants) {
+      <p class="mt-auto font-semibold text-base sm:text-lg">ab {{ product().price | currency: 'EUR' }}</p>
+      <a
+        routerLink="/produkt/{{ product().id }}"
+        class="text-center font-bold text-sm sm:text-base py-2 px-4 rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white"
+        >Ausführung wählen</a
+      >
+    } @else if (product().price !== null) {
       <p class="mt-auto font-semibold text-base sm:text-lg">{{ product().price | currency: 'EUR' }}</p>
       <app-button (click)="addToCart()">In den Warenkorb</app-button>
     } @else {

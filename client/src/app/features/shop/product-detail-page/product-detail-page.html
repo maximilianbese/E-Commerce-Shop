@@ -2,15 +2,52 @@
   @if (product(); as product) {
     <a routerLink="/shop" class="inline-block pb-5 text-brand hover:text-brand-dark font-bold">← Zurück zum Shop</a>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
-      <img [src]="product.imageUrl" [alt]="product.name" class="w-full rounded-2xl" />
+      <div class="flex flex-col gap-3">
+        <img [src]="selectedImage()" [alt]="product.name" class="w-full rounded-2xl" />
+
+        @if (product.images; as images) {
+          <div class="flex gap-3 overflow-x-auto [scrollbar-width:none]">
+            @for (image of images; track image; let index = $index) {
+              <button
+                (click)="selectImage(product, image)"
+                [attr.aria-label]="'Bild ' + (index + 1) + ' anzeigen'"
+                [attr.aria-pressed]="selectedImage() === image"
+                class="shrink-0 rounded-lg overflow-hidden border-2"
+                [class]="selectedImage() === image ? 'border-brand' : 'border-transparent opacity-70 hover:opacity-100'"
+              >
+                <img [src]="image" alt="" class="size-16 sm:size-20 object-cover" />
+              </button>
+            }
+          </div>
+        }
+      </div>
       <div class="flex flex-col gap-4">
         <h1 class="hyphens-auto break-words text-3xl sm:text-4xl font-heading text-brand-dark font-semibold">{{ product.name }}</h1>
-        @if (product.price !== null) {
-          <p class="text-2xl font-bold">{{ product.price | currency: 'EUR' }}</p>
+
+        @if (product.variants; as variants) {
+          <div class="flex flex-col gap-2">
+            <p class="font-semibold">Ausführung</p>
+            <div class="flex flex-wrap gap-3">
+              @for (variant of variants; track variant.id) {
+                <app-button
+                  [variant]="selectedVariant()?.id === variant.id ? 'primary' : 'secondary'"
+                  (click)="selectedVariant.set(variant)"
+                >
+                  {{ variant.label }}
+                </app-button>
+              }
+            </div>
+          </div>
+        }
+
+        @if (price() !== null) {
+          <p class="text-2xl font-bold">{{ price() | currency: 'EUR' }}</p>
           <app-button (click)="addToCart(product)">In den Warenkorb</app-button>
         } @else {
           <p class="text-2xl font-bold">Preis auf Anfrage</p>
         }
+
+        <app-product-dimensions [dimensions]="dimensions()" />
       </div>
     </div>
   } @else {
