@@ -2,7 +2,8 @@
   <h1 class="text-3xl sm:text-4xl font-heading text-brand-dark font-semibold">Kasse</h1>
 
   @if (ordered()) {
-    <p class="py-5 text-xl">Danke für deine Bestellung! 🎉</p>
+    <p class="pt-5 text-xl">Danke für deine Bestellung! 🎉</p>
+    <p class="pb-5 text-sm">Das war ein Test im Demo-Shop: Es wurde nichts bestellt und nichts verschickt.</p>
     <a routerLink="/shop" class="text-brand hover:text-brand-dark font-bold">← Weiter einkaufen</a>
   } @else if (cartService.count() === 0) {
     <p class="py-5">Dein Warenkorb ist leer.</p>
@@ -54,6 +55,10 @@
       <p class="flex justify-between font-bold text-xl border-t border-surface pt-4">
         <span>Zu zahlen ({{ cartService.count() }} Artikel)</span>
         <span>{{ cartService.total() | currency: 'EUR' }}</span>
+      </p>
+
+      <p class="text-sm">
+        Hinweis: Dies ist ein Demo-Shop. Deine Angaben werden nicht gespeichert oder versendet.
       </p>
 
       <app-button fullWidth>Bestellung absenden</app-button>

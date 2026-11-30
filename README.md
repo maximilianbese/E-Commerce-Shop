@@ -17,7 +17,7 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 - [x] „Preis auf Anfrage“ für Produkte ohne Preis
 - [x] Checkout-Formular mit Prüfung der Eingaben (Name, E-Mail, Adresse)
 - [x] Startseite mit Begrüßung und Kategorie-Kacheln (führen gefiltert in den Shop)
-- [x] Fußzeile mit Impressum und Datenschutz (Inhalte folgen)
+- [x] Fußzeile mit Impressum und Datenschutz, Demo-Hinweis oben und an der Kasse
 - [x] Für Handys optimiert (2-Spalten-Raster, wischbare Filter, handyfreundliche Kasse)
 - [x] Warenkorb bleibt nach dem Neuladen erhalten (localStorage)
 - [x] Online-Demo: https://wohlfuehlatmosphaere.maximilian-bese.de (wird bei jedem Push automatisch aktualisiert)
