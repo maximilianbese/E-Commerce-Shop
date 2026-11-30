@@ -1,10 +1,12 @@
-import { computed, Service, signal } from '@angular/core';
+import { computed, Service, signal, effect } from '@angular/core';
 import { Product } from '../models/product';
 import { CartItem } from '../models/cart-item';
 
+const STORAGE_KEY = 'wohlfuehlatmosphaere.cart';
+
 @Service()
 export class CartService {
-  readonly items = signal<CartItem[]>([]);
+  readonly items = signal<CartItem[]>(this.load());
 
   readonly count = computed(() => this.items().reduce((sum, item) => sum + item.quantity, 0));
 
@@ -42,5 +44,17 @@ export class CartService {
 
   clear(): void {
     this.items.set([]);
+  }
+
+  private load(): CartItem[] {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  constructor() {
+    effect(() => localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items())));
   }
 }
