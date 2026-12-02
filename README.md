@@ -33,6 +33,8 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 ### Geplant
 - [ ] Admin-Anmeldung (`/admin`)
 - [ ] Admin: Produkte anlegen, bearbeiten, löschen, Bilder hochladen
+- [ ] Seite „Neuheiten“: neu angelegte Produkte für eine bestimmte Zeit gesondert zeigen
+- [ ] Admin: Rabatt-Aktionen selbst einstellen
 - [ ] Bezahlung und vollständige Rechtstexte
 
 ## Technik
