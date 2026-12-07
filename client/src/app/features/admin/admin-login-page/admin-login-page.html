@@ -1,0 +1,37 @@
+<main class="p-5 max-w-md mx-auto">
+  <h1 class="text-3xl sm:text-4xl font-heading text-brand-dark font-semibold">Admin-Anmeldung</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4 py-5">
+    <label class="flex flex-col gap-1">
+      E-Mail
+      <input
+        formControlName="email"
+        type="email"
+        autocomplete="email"
+        class="border-2 border-surface rounded-lg p-2"
+      />
+      @if (form.controls.email.invalid && form.controls.email.touched) {
+        <span class="text-sm text-red-700">Bitte gib eine gültige E-Mail-Adresse ein.</span>
+      }
+    </label>
+
+    <label class="flex flex-col gap-1">
+      Passwort
+      <input
+        formControlName="password"
+        type="password"
+        autocomplete="current-password"
+        class="border-2 border-surface rounded-lg p-2"
+      />
+      @if (form.controls.password.invalid && form.controls.password.touched) {
+        <span class="text-sm text-red-700">Bitte gib dein Passwort ein.</span>
+      }
+    </label>
+
+    @if (loginFailed()) {
+      <p class="text-sm text-red-700">E-Mail oder Passwort ist falsch.</p>
+    }
+
+    <app-button fullWidth>Anmelden</app-button>
+  </form>
+</main>
