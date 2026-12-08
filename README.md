@@ -28,10 +28,22 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 - [x] Sanfte Übergänge zwischen den Seiten (View Transitions)
 - [x] Fußzeile mit Impressum und Datenschutz, Demo-Hinweis oben und an der Kasse
 - [x] Produkte kommen aus einer Datenbank (Supabase)
+- [x] Admin-Anmeldung unter `/admin/login`, der Bereich `/admin` ist durch einen Route Guard geschützt
 - [x] Automatische Veröffentlichung bei jedem Push
 
 ### Geplant
-- [ ] Admin-Anmeldung (`/admin`)
+
+**Aus dem Nutzer-Feedback (Dezember 2026):**
+- [ ] Rückmeldung beim „In den Warenkorb“ (kurze Meldung + Zähler im Header hüpft)
+- [ ] Im Warenkorb ein Link „← Weiter einkaufen“
+- [ ] Knöpfe in den Produktkarten immer gleich hoch („Ausführung wählen“ bricht am Handy um)
+- [ ] Bilder schneller laden: `/shop` lädt aktuell ca. 19,8 MB. Kleinere Vorschaubilder für die Karten, `loading="lazy"`, feste Bildmaße
+- [ ] Browser-Cache für Bilder, Schriften und Code (Cache-Header in der `.htaccess`)
+- [ ] Pagination oder „Mehr laden“, damit nicht alle 174 Produkte auf einmal geladen werden
+- [ ] Später prüfen lassen: SEO und Barrierefreiheit
+- [ ] Desktop: Warenkorb als Seitenleiste rechts neben den Produkten
+
+**Weitere Pläne:**
 - [ ] Admin: Produkte anlegen, bearbeiten, löschen, Bilder hochladen
 - [ ] Seite „Neuheiten“: neu angelegte Produkte für eine bestimmte Zeit gesondert zeigen
 - [ ] Admin: Rabatt-Aktionen selbst einstellen

@@ -8,6 +8,7 @@ import { ImprintPage } from './features/legal/imprint-page/imprint-page';
 import { PrivacyPage } from './features/legal/privacy-page/privacy-page';
 import { AdminLoginPage } from './features/admin/admin-login-page/admin-login-page';
 import { AdminDashboardPage } from './features/admin/admin-dashboard-page/admin-dashboard-page';
+import { adminGuard } from './shared/guards/admin-guard';
 
 export const routes: Routes = [
   { path: '', component: HomePage },
@@ -18,5 +19,5 @@ export const routes: Routes = [
   { path: 'impressum', component: ImprintPage },
   { path: 'datenschutz', component: PrivacyPage },
   { path: 'admin/login', component: AdminLoginPage },
-  { path: 'admin', component: AdminDashboardPage },
+  { path: 'admin', component: AdminDashboardPage, canActivate: [adminGuard] },
 ];
