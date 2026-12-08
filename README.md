@@ -29,6 +29,7 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 - [x] Fußzeile mit Impressum und Datenschutz, Demo-Hinweis oben und an der Kasse
 - [x] Produkte kommen aus einer Datenbank (Supabase)
 - [x] Admin-Anmeldung unter `/admin/login`, der Bereich `/admin` ist durch einen Route Guard geschützt
+- [x] Schnelles Laden: kleine Vorschaubilder (480 px) auf den Karten, `loading="lazy"`, feste Bildmaße, „Mehr laden“ (12 pro Schritt), Cache-Header in der `.htaccess`
 - [x] Automatische Veröffentlichung bei jedem Push
 
 ### Geplant
@@ -37,9 +38,6 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 - [ ] Rückmeldung beim „In den Warenkorb“ (kurze Meldung + Zähler im Header hüpft)
 - [ ] Im Warenkorb ein Link „← Weiter einkaufen“
 - [ ] Knöpfe in den Produktkarten immer gleich hoch („Ausführung wählen“ bricht am Handy um)
-- [ ] Bilder schneller laden: `/shop` lädt aktuell ca. 19,8 MB. Kleinere Vorschaubilder für die Karten, `loading="lazy"`, feste Bildmaße
-- [ ] Browser-Cache für Bilder, Schriften und Code (Cache-Header in der `.htaccess`)
-- [ ] Pagination oder „Mehr laden“, damit nicht alle 174 Produkte auf einmal geladen werden
 - [ ] Später prüfen lassen: SEO und Barrierefreiheit
 - [ ] Desktop: Warenkorb als Seitenleiste rechts neben den Produkten
 
@@ -102,17 +100,20 @@ client/src/app/
 │   ├── layout/             # Kopfzeile, Fußzeile, Demo-Hinweis
 │   ├── ui/button/          # Knopf-Baustein (primary / secondary, fullWidth)
 │   ├── models/             # Baupläne: Product, ProductVariant, Dimensions, CartItem, Category
-│   ├── services/           # CartService (Warenkorb), ProductService (Produkte laden)
+│   ├── services/           # CartService (Warenkorb), ProductService (Produkte laden), AuthService (Anmeldung)
+│   ├── guards/             # adminGuard (Türsteher für /admin)
+│   ├── pipes/              # thumbnail (großes Bild → Vorschaubild)
 │   └── supabase/           # Verbindung zu Supabase und Übersetzer für Datenbank-Zeilen
 └── features/               # gehört zu genau einem Bereich
     ├── home/               # Startseite
     ├── shop/               # Shop-Seite, Produktkarte, Detailseite, Maße
     ├── cart/               # Warenkorb-Seite
     ├── checkout/           # Kasse mit Bestellformular
+    ├── admin/              # Anmeldung und Admin-Bereich
     └── legal/              # Impressum, Datenschutz
 
 client/public/
-└── images/products/        # Produktfotos (WebP, max. 1200 px)
+└── images/products/        # Produktfotos (WebP, max. 1200 px) + Vorschaubild daneben (`-sm.webp`, 480 px)
 
 supabase/                   # SQL zum Einrichten der Datenbank
 ```

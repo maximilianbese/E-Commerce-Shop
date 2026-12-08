@@ -18,4 +18,10 @@
       <app-product-card [product]="product" />
     }
   </div>
+
+  @if (hasMore()) {
+    <div class="flex justify-center pb-8">
+      <app-button variant="secondary" (click)="showMore()">Mehr laden</app-button>
+    </div>
+  }
 </main>
