@@ -1,3 +1,4 @@
+import { ThumbnailPipe } from '../../../shared/pipes/thumbnail-pipe';
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -9,7 +10,7 @@ import { Button } from '../../../shared/ui/button/button';
 import { ProductDimensions } from '../product-dimensions/product-dimensions';
 
 @Component({
-  imports: [CurrencyPipe, RouterLink, Button, ProductDimensions],
+  imports: [CurrencyPipe, RouterLink, Button, ProductDimensions, ThumbnailPipe],
   selector: 'app-product-detail-page',
   styleUrl: './product-detail-page.scss',
   templateUrl: './product-detail-page.html',
