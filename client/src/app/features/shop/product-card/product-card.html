@@ -33,7 +33,7 @@
       <p class="mt-auto font-semibold text-base sm:text-lg">
         {{ product().price | currency: 'EUR' }}
       </p>
-      <app-button (click)="addToCart()">In den Warenkorb</app-button>
+      <app-button fullWidth (click)="addToCart()">In den Warenkorb</app-button>
     } @else {
       <p class="mt-auto font-semibold text-base sm:text-lg">Preis auf Anfrage</p>
     }
