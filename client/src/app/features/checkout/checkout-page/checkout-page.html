@@ -52,7 +52,30 @@
         </label>
       </div>
 
-      <p class="flex justify-between font-bold text-xl border-t border-surface pt-4">
+      <section aria-labelledby="order-overview-title" class="pt-4">
+        <div class="flex justify-between items-center border-b border-surface pb-3">
+          <h2 id="order-overview-title" class="text-2xl font-heading text-brand-dark font-semibold">
+            Deine Bestellung
+          </h2>
+          <button
+            type="button"
+            (click)="cartDrawer.open()"
+            class="font-bold text-brand hover:text-brand-dark"
+          >
+            Ändern
+          </button>
+        </div>
+
+        <ul>
+          @for (item of cartService.items(); track cartService.keyOf(item)) {
+            <li class="border-b border-surface py-4">
+              <app-cart-item-row [item]="item" />
+            </li>
+          }
+        </ul>
+      </section>
+
+      <p class="flex justify-between font-bold text-xl">
         <span>Zu zahlen ({{ cartService.count() }} Artikel)</span>
         <span>{{ cartService.total() | currency: 'EUR' }}</span>
       </p>

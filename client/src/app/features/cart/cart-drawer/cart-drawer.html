@@ -1,0 +1,66 @@
+<dialog
+  #dialog
+  aria-labelledby="cart-drawer-title"
+  (close)="cartDrawer.close()"
+  (click)="onClick($event)"
+  class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md p-0 bg-background text-foreground backdrop:bg-foreground/40 transition-transform duration-300 starting:open:translate-x-full motion-reduce:transition-none"
+>
+  <div class="h-full flex flex-col">
+    <div class="flex justify-between items-center p-5 border-b-2 border-surface">
+      <h2 id="cart-drawer-title" class="text-2xl font-heading text-brand-dark font-semibold">
+        Warenkorb
+      </h2>
+      <button
+        type="button"
+        (click)="cartDrawer.close()"
+        aria-label="Schließen"
+        class="p-1 text-brand hover:text-brand-dark"
+      >
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    @if (cartService.count() === 0) {
+      <div class="flex-1 p-5 flex flex-col items-start gap-4">
+        <p>Dein Warenkorb ist leer.</p>
+        <button
+          type="button"
+          (click)="cartDrawer.close()"
+          class="font-bold text-brand hover:text-brand-dark"
+        >
+          ← Weiter einkaufen
+        </button>
+      </div>
+    } @else {
+      <ul class="flex-1 overflow-y-auto px-5">
+        @for (item of cartService.items(); track cartService.keyOf(item)) {
+          <li class="border-b border-surface py-4">
+            <app-cart-item-row [item]="item" editable />
+          </li>
+        }
+      </ul>
+
+      <div class="p-5 border-t-2 border-surface flex flex-col gap-4">
+        <p class="flex justify-between font-bold text-xl">
+          <span>Gesamt</span>
+          <span>{{ cartService.total() | currency: 'EUR' }}</span>
+        </p>
+        <a
+          routerLink="/kasse"
+          class="block text-center bg-brand hover:bg-brand-dark text-white font-bold py-3 px-6 rounded-lg"
+          >Zur Kasse</a
+        >
+        <button
+          type="button"
+          (click)="cartDrawer.close()"
+          class="font-bold text-brand hover:text-brand-dark"
+        >
+          ← Weiter einkaufen
+        </button>
+      </div>
+    }
+  </div>
+</dialog>

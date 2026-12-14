@@ -1,0 +1,64 @@
+<div class="flex gap-4">
+  <a routerLink="/produkt/{{ item().product.id }}" class="shrink-0">
+    <img
+      [src]="item().variant?.imageUrl ?? item().product.imageUrl | thumbnail"
+      [alt]="item().product.name"
+      class="size-20 rounded-lg object-cover"
+    />
+  </a>
+
+  <div class="flex-1 min-w-0 flex flex-col justify-between gap-2">
+    <div class="flex justify-between items-start gap-2">
+      <a
+        routerLink="/produkt/{{ item().product.id }}"
+        class="hyphens-auto break-words font-semibold hover:text-brand"
+        >{{ item().product.name }}
+        @if (item().variant; as variant) {
+          <span class="block text-sm font-normal">{{ variant.label }}</span>
+        }
+      </a>
+
+      @if (editable()) {
+        <button
+          type="button"
+          (click)="cartService.remove(key())"
+          aria-label="Entfernen"
+          class="shrink-0 p-1 text-brand hover:text-brand-dark"
+        >
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+        </button>
+      }
+    </div>
+
+    <div class="flex justify-between items-center gap-2">
+      @if (editable()) {
+        <div class="flex items-center border-2 border-surface rounded-lg">
+          <button
+            type="button"
+            (click)="cartService.decrease(key())"
+            aria-label="Weniger"
+            class="px-3 py-1 text-lg font-bold text-brand hover:text-brand-dark"
+          >
+            −
+          </button>
+          <span class="w-8 text-center">{{ item().quantity }}</span>
+          <button
+            type="button"
+            (click)="cartService.add(item().product, item().variant)"
+            aria-label="Mehr"
+            class="px-3 py-1 text-lg font-bold text-brand hover:text-brand-dark"
+          >
+            +
+          </button>
+        </div>
+      } @else {
+        <span class="text-sm">{{ item().quantity }} × {{ price() | currency: 'EUR' }}</span>
+      }
+      <span class="font-bold">{{ price() * item().quantity | currency: 'EUR' }}</span>
+    </div>
+  </div>
+</div>

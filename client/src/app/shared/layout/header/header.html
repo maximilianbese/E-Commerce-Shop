@@ -8,10 +8,12 @@
       <a class="text-brand hover:text-brand-dark font-bold text-base sm:text-xl" routerLink="/shop"
         >Shop</a
       >
-      <a
+      <button
+        type="button"
         class="flex items-center gap-1 text-brand hover:text-brand-dark font-bold text-base sm:text-xl whitespace-nowrap"
-        routerLink="/warenkorb"
-        aria-label="Warenkorb"
+        (click)="cartDrawer.open()"
+        aria-haspopup="dialog"
+        [attr.aria-label]="'Warenkorb öffnen, ' + cartService.count() + ' Artikel'"
       >
         <svg
           class="size-6"
@@ -30,7 +32,7 @@
         </svg>
         <span class="hidden sm:inline">Warenkorb</span>
         ({{ cartService.count() }})
-      </a>
+      </button>
     </nav>
   </div>
 </header>

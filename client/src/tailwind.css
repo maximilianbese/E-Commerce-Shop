@@ -27,6 +27,14 @@
   [role='button']:not(:disabled) {
     cursor: pointer;
   }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
 }
 
 @keyframes page-fade-out {

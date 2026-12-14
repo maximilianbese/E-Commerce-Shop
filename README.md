@@ -18,11 +18,11 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 - [x] „Preis auf Anfrage“ für Produkte ohne Preis
 
 ### Warenkorb und Kasse
-- [x] Warenkorb mit Mengen (+ / −), Entfernen, Gesamtpreis und Anzeige im Header
+- [x] Warenkorb als Schublade, die sich auf jeder Seite von rechts hereinschiebt (Klick auf die Tasche im Header): Mengen (+ / −), Entfernen, Gesamtpreis. Schließt mit Esc, Klick daneben oder beim Seitenwechsel
 - [x] Varianten werden im Warenkorb getrennt geführt
 - [x] Warenkorb bleibt nach dem Neuladen erhalten (localStorage)
 - [x] Rückmeldung beim Hinzufügen: kurze Meldung unten (Toast) und die Tasche im Header hüpft
-- [x] „← Weiter einkaufen“ im Warenkorb, „Zum Shop“ bei leerem Warenkorb
+- [x] Kasse mit Bestellübersicht aller Artikel direkt vor dem Bestell-Knopf, mit „Ändern“ zurück in den Warenkorb
 - [x] Kasse mit Prüfung der Eingaben (Name, E-Mail, Adresse)
 
 ### Allgemein
@@ -38,7 +38,6 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 
 **Aus dem Nutzer-Feedback (Dezember 2026):**
 - [ ] Später prüfen lassen: SEO und Barrierefreiheit
-- [ ] Desktop: Warenkorb als Seitenleiste rechts neben den Produkten
 
 **Weitere Pläne:**
 - [ ] Admin: Produkte anlegen, bearbeiten, löschen, Bilder hochladen
@@ -99,14 +98,14 @@ client/src/app/
 │   ├── layout/             # Kopfzeile, Fußzeile, Demo-Hinweis
 │   ├── ui/                 # Knopf (primary / secondary, fullWidth), Toast-Meldung
 │   ├── models/             # Baupläne: Product, ProductVariant, Dimensions, CartItem, Category
-│   ├── services/           # CartService (Warenkorb), ProductService (Produkte laden), AuthService (Anmeldung), ToastService (kurze Meldungen)
+│   ├── services/           # CartService (Warenkorb), ProductService (Produkte laden), AuthService (Anmeldung), ToastService (kurze Meldungen), CartDrawerService (Schublade auf/zu)
 │   ├── guards/             # adminGuard (Türsteher für /admin)
 │   ├── pipes/              # thumbnail (großes Bild → Vorschaubild)
 │   └── supabase/           # Verbindung zu Supabase und Übersetzer für Datenbank-Zeilen
 └── features/               # gehört zu genau einem Bereich
     ├── home/               # Startseite
     ├── shop/               # Shop-Seite, Produktkarte, Detailseite, Maße
-    ├── cart/               # Warenkorb-Seite
+    ├── cart/               # Warenkorb-Schublade und Warenkorb-Zeile (auch an der Kasse benutzt)
     ├── checkout/           # Kasse mit Bestellformular
     ├── admin/              # Anmeldung und Admin-Bereich
     └── legal/              # Impressum, Datenschutz

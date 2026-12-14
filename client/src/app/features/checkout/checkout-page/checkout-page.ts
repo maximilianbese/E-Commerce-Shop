@@ -4,9 +4,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../../shared/services/cart-service';
 import { Button } from '../../../shared/ui/button/button';
+import { CartDrawerService } from '../../../shared/services/cart-drawer-service';
+import { CartItemRow } from '../../cart/cart-item-row/cart-item-row';
 
 @Component({
-  imports: [ReactiveFormsModule, CurrencyPipe, RouterLink, Button],
+  imports: [ReactiveFormsModule, CurrencyPipe, RouterLink, Button, CartItemRow],
   selector: 'app-checkout-page',
   styleUrl: './checkout-page.scss',
   templateUrl: './checkout-page.html',
@@ -14,6 +16,7 @@ import { Button } from '../../../shared/ui/button/button';
 export class CheckoutPage {
   private readonly formBuilder = inject(FormBuilder);
   protected readonly cartService = inject(CartService);
+  protected readonly cartDrawer = inject(CartDrawerService);
 
   protected readonly form = this.formBuilder.nonNullable.group({
     name: ['', Validators.required],
