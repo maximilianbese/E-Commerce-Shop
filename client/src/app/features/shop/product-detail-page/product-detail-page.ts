@@ -1,4 +1,3 @@
-import { ThumbnailPipe } from '../../../shared/pipes/thumbnail-pipe';
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -8,6 +7,8 @@ import { CartService } from '../../../shared/services/cart-service';
 import { ProductService } from '../../../shared/services/product-service';
 import { Button } from '../../../shared/ui/button/button';
 import { ProductDimensions } from '../product-dimensions/product-dimensions';
+import { ThumbnailPipe } from '../../../shared/pipes/thumbnail-pipe';
+import { ToastService } from '../../../shared/services/toast-service';
 
 @Component({
   imports: [CurrencyPipe, RouterLink, Button, ProductDimensions, ThumbnailPipe],
@@ -17,6 +18,7 @@ import { ProductDimensions } from '../product-dimensions/product-dimensions';
 })
 export class ProductDetailPage {
   private readonly cartService = inject(CartService);
+  private readonly toastService = inject(ToastService);
   private readonly productService = inject(ProductService);
   readonly id = input.required<string>();
 
@@ -51,5 +53,6 @@ export class ProductDetailPage {
 
   protected addToCart(product: Product): void {
     this.cartService.add(product, this.selectedVariant());
+    this.toastService.show(`${product.name} liegt im Warenkorb`);
   }
 }

@@ -21,6 +21,8 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 - [x] Warenkorb mit Mengen (+ / −), Entfernen, Gesamtpreis und Anzeige im Header
 - [x] Varianten werden im Warenkorb getrennt geführt
 - [x] Warenkorb bleibt nach dem Neuladen erhalten (localStorage)
+- [x] Rückmeldung beim Hinzufügen: kurze Meldung unten (Toast) und die Tasche im Header hüpft
+- [x] „← Weiter einkaufen“ im Warenkorb, „Zum Shop“ bei leerem Warenkorb
 - [x] Kasse mit Prüfung der Eingaben (Name, E-Mail, Adresse)
 
 ### Allgemein
@@ -35,9 +37,6 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 ### Geplant
 
 **Aus dem Nutzer-Feedback (Dezember 2026):**
-- [ ] Rückmeldung beim „In den Warenkorb“ (kurze Meldung + Zähler im Header hüpft)
-- [ ] Im Warenkorb ein Link „← Weiter einkaufen“
-- [ ] Knöpfe in den Produktkarten immer gleich hoch („Ausführung wählen“ bricht am Handy um)
 - [ ] Später prüfen lassen: SEO und Barrierefreiheit
 - [ ] Desktop: Warenkorb als Seitenleiste rechts neben den Produkten
 
@@ -98,9 +97,9 @@ Die Demo ist per `noindex` von Suchmaschinen ausgeschlossen. Vor dem echten Star
 client/src/app/
 ├── shared/                 # wird an vielen Stellen gebraucht
 │   ├── layout/             # Kopfzeile, Fußzeile, Demo-Hinweis
-│   ├── ui/button/          # Knopf-Baustein (primary / secondary, fullWidth)
+│   ├── ui/                 # Knopf (primary / secondary, fullWidth), Toast-Meldung
 │   ├── models/             # Baupläne: Product, ProductVariant, Dimensions, CartItem, Category
-│   ├── services/           # CartService (Warenkorb), ProductService (Produkte laden), AuthService (Anmeldung)
+│   ├── services/           # CartService (Warenkorb), ProductService (Produkte laden), AuthService (Anmeldung), ToastService (kurze Meldungen)
 │   ├── guards/             # adminGuard (Türsteher für /admin)
 │   ├── pipes/              # thumbnail (großes Bild → Vorschaubild)
 │   └── supabase/           # Verbindung zu Supabase und Übersetzer für Datenbank-Zeilen

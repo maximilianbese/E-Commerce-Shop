@@ -1,0 +1,8 @@
+@if (toastService.message(); as message) {
+  <div
+    role="status"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-20 w-max max-w-[calc(100vw-2.5rem)] text-center bg-brand-dark text-white font-bold py-3 px-6 rounded-lg shadow-lg"
+  >
+    ✓ {{ message }}
+  </div>
+}

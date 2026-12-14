@@ -14,7 +14,7 @@
         <li class="flex gap-4 border-b border-surface py-4">
           <a routerLink="/produkt/{{ item.product.id }}" class="shrink-0">
             <img
-              [src]="item.variant?.imageUrl ?? item.product.imageUrl"
+              [src]="item.variant?.imageUrl ?? item.product.imageUrl | thumbnail"
               [alt]="item.product.name"
               class="size-20 sm:size-24 rounded-lg object-cover"
             />

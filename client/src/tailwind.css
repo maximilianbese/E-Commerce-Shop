@@ -12,6 +12,14 @@
 
   --font-heading: 'Fraunces Variable', serif;
   --font-body: 'Nunito Sans Variable', sans-serif;
+
+  --animate-cart-pop: cart-pop 400ms ease-out;
+
+  @keyframes cart-pop {
+    50% {
+      transform: scale(1.3);
+    }
+  }
 }
 
 @layer base {
@@ -44,7 +52,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-new(root),
+  .animate-cart-pop {
     animation: none;
   }
 }
