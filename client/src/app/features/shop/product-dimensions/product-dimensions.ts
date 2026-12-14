@@ -12,7 +12,6 @@ const DIMENSION_LABELS: { key: keyof Dimensions; label: string }[] = [
 @Component({
   imports: [DecimalPipe],
   selector: 'app-product-dimensions',
-  styleUrl: './product-dimensions.scss',
   templateUrl: './product-dimensions.html',
 })
 export class ProductDimensions {

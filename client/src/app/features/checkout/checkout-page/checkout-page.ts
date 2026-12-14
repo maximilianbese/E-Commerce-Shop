@@ -10,7 +10,6 @@ import { CartItemRow } from '../../cart/cart-item-row/cart-item-row';
 @Component({
   imports: [ReactiveFormsModule, CurrencyPipe, RouterLink, Button, CartItemRow],
   selector: 'app-checkout-page',
-  styleUrl: './checkout-page.scss',
   templateUrl: './checkout-page.html',
 })
 export class CheckoutPage {

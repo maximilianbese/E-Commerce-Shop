@@ -1,4 +1,4 @@
-<main class="p-5 max-w-xl mx-auto">
+<main class="p-5 max-w-5xl mx-auto">
   <h1 class="text-3xl sm:text-4xl font-heading text-brand-dark font-semibold">Kasse</h1>
 
   @if (ordered()) {
@@ -9,51 +9,64 @@
     <p class="py-5">Dein Warenkorb ist leer.</p>
     <a routerLink="/shop" class="text-brand hover:text-brand-dark font-bold">← Zum Shop</a>
   } @else {
-    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4 py-5">
-      <label class="flex flex-col gap-1">
-        Name
-        <input formControlName="name" autocomplete="name" class="border-2 border-surface rounded-lg p-2" />
-        @if (form.controls.name.invalid && form.controls.name.touched) {
-          <span class="text-sm text-red-700">Bitte gib deinen Namen ein.</span>
-        }
-      </label>
+    <form
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      class="grid lg:grid-cols-[1fr_24rem] gap-8 items-start py-5"
+    >
+      <section aria-labelledby="address-title" class="flex flex-col gap-4">
+        <h2 id="address-title" class="text-2xl font-heading text-brand-dark font-semibold">
+          Lieferadresse
+        </h2>
 
-      <label class="flex flex-col gap-1">
-        E-Mail
-        <input formControlName="email" type="email" autocomplete="email" class="border-2 border-surface rounded-lg p-2" />
-        @if (form.controls.email.invalid && form.controls.email.touched) {
-          <span class="text-sm text-red-700">Bitte gib eine gültige E-Mail-Adresse ein.</span>
-        }
-      </label>
-
-      <label class="flex flex-col gap-1">
-        Straße und Hausnummer
-        <input formControlName="street" autocomplete="street-address" class="border-2 border-surface rounded-lg p-2" />
-        @if (form.controls.street.invalid && form.controls.street.touched) {
-          <span class="text-sm text-red-700">Bitte gib deine Straße ein.</span>
-        }
-      </label>
-
-      <div class="grid grid-cols-[2fr_3fr] gap-4">
         <label class="flex flex-col gap-1">
-          PLZ
-          <input formControlName="zip" inputmode="numeric" autocomplete="postal-code" class="w-full border-2 border-surface rounded-lg p-2" />
-          @if (form.controls.zip.invalid && form.controls.zip.touched) {
-            <span class="text-sm text-red-700">Bitte 5 Ziffern.</span>
+          Name
+          <input formControlName="name" autocomplete="name" class="border-2 border-surface rounded-lg p-2" />
+          @if (form.controls.name.invalid && form.controls.name.touched) {
+            <span class="text-sm text-red-700">Bitte gib deinen Namen ein.</span>
           }
         </label>
 
         <label class="flex flex-col gap-1">
-          Ort
-          <input formControlName="city" autocomplete="address-level2" class="w-full border-2 border-surface rounded-lg p-2" />
-          @if (form.controls.city.invalid && form.controls.city.touched) {
-            <span class="text-sm text-red-700">Bitte gib deinen Ort ein.</span>
+          E-Mail
+          <input formControlName="email" type="email" autocomplete="email" class="border-2 border-surface rounded-lg p-2" />
+          @if (form.controls.email.invalid && form.controls.email.touched) {
+            <span class="text-sm text-red-700">Bitte gib eine gültige E-Mail-Adresse ein.</span>
           }
         </label>
-      </div>
 
-      <section aria-labelledby="order-overview-title" class="pt-4">
-        <div class="flex justify-between items-center border-b border-surface pb-3">
+        <label class="flex flex-col gap-1">
+          Straße und Hausnummer
+          <input formControlName="street" autocomplete="street-address" class="border-2 border-surface rounded-lg p-2" />
+          @if (form.controls.street.invalid && form.controls.street.touched) {
+            <span class="text-sm text-red-700">Bitte gib deine Straße ein.</span>
+          }
+        </label>
+
+        <div class="grid grid-cols-[2fr_3fr] gap-4">
+          <label class="flex flex-col gap-1">
+            PLZ
+            <input formControlName="zip" inputmode="numeric" autocomplete="postal-code" class="w-full border-2 border-surface rounded-lg p-2" />
+            @if (form.controls.zip.invalid && form.controls.zip.touched) {
+              <span class="text-sm text-red-700">Bitte 5 Ziffern.</span>
+            }
+          </label>
+
+          <label class="flex flex-col gap-1">
+            Ort
+            <input formControlName="city" autocomplete="address-level2" class="w-full border-2 border-surface rounded-lg p-2" />
+            @if (form.controls.city.invalid && form.controls.city.touched) {
+              <span class="text-sm text-red-700">Bitte gib deinen Ort ein.</span>
+            }
+          </label>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="order-overview-title"
+        class="bg-surface rounded-2xl p-5 flex flex-col gap-4 lg:sticky lg:top-24"
+      >
+        <div class="flex justify-between items-center">
           <h2 id="order-overview-title" class="text-2xl font-heading text-brand-dark font-semibold">
             Deine Bestellung
           </h2>
@@ -66,25 +79,25 @@
           </button>
         </div>
 
-        <ul>
+        <ul class="divide-y-2 divide-background border-y-2 border-background">
           @for (item of cartService.items(); track cartService.keyOf(item)) {
-            <li class="border-b border-surface py-4">
+            <li class="py-4">
               <app-cart-item-row [item]="item" />
             </li>
           }
         </ul>
+
+        <p class="flex justify-between font-bold text-xl">
+          <span>Zu zahlen ({{ cartService.count() }} Artikel)</span>
+          <span>{{ cartService.total() | currency: 'EUR' }}</span>
+        </p>
+
+        <p class="text-sm">
+          Hinweis: Dies ist ein Demo-Shop. Deine Angaben werden nicht gespeichert oder versendet.
+        </p>
+
+        <app-button fullWidth>Bestellung absenden</app-button>
       </section>
-
-      <p class="flex justify-between font-bold text-xl">
-        <span>Zu zahlen ({{ cartService.count() }} Artikel)</span>
-        <span>{{ cartService.total() | currency: 'EUR' }}</span>
-      </p>
-
-      <p class="text-sm">
-        Hinweis: Dies ist ein Demo-Shop. Deine Angaben werden nicht gespeichert oder versendet.
-      </p>
-
-      <app-button fullWidth>Bestellung absenden</app-button>
     </form>
   }
 </main>

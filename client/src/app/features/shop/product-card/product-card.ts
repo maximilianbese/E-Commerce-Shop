@@ -10,7 +10,6 @@ import { ToastService } from '../../../shared/services/toast-service';
 @Component({
   imports: [Button, CurrencyPipe, RouterLink, ThumbnailPipe],
   selector: 'app-product-card',
-  styleUrl: './product-card.scss',
   templateUrl: './product-card.html',
 })
 export class ProductCard {

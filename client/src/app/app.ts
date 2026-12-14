@@ -9,7 +9,6 @@ import { CartDrawer } from './features/cart/cart-drawer/cart-drawer';
 @Component({
   imports: [RouterOutlet, DemoBanner, Header, Footer, CartDrawer, Toast],
   selector: 'app-root',
-  styleUrl: './app.scss',
   templateUrl: './app.html',
 })
 export class App {}

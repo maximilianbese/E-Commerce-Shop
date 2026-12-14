@@ -88,7 +88,7 @@ Außerdem in Supabase unter *Authentication* die Option **„Allow new users to 
 
 Bei jedem Push auf `main` baut GitHub Actions das Projekt (`.github/workflows/deploy.yml`) und lädt den Inhalt von `client/dist/client/browser/` per FTPS auf den Netcup-Webspace. Die Zugangsdaten liegen als Repository-Secrets (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`). Die `.htaccess` in `client/public/` leitet alle Adressen auf `index.html` um, damit Unterseiten auch nach dem Neuladen funktionieren.
 
-Die Demo ist per `noindex` von Suchmaschinen ausgeschlossen. Vor dem echten Start: `noindex` und Demo-Hinweis entfernen, Rechtstexte der Kundin eintragen.
+Die Demo ist per `noindex` von Suchmaschinen ausgeschlossen. Vor dem echten Start: `noindex` und Demo-Hinweis entfernen, Rechtstexte der Kundin eintragen, Bestell-Knopf in „Zahlungspflichtig bestellen“ umbenennen (§ 312j BGB).
 
 ## Ordnerstruktur
 

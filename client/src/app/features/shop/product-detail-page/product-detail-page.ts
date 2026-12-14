@@ -13,7 +13,6 @@ import { ToastService } from '../../../shared/services/toast-service';
 @Component({
   imports: [CurrencyPipe, RouterLink, Button, ProductDimensions, ThumbnailPipe],
   selector: 'app-product-detail-page',
-  styleUrl: './product-detail-page.scss',
   templateUrl: './product-detail-page.html',
 })
 export class ProductDetailPage {

@@ -6,7 +6,6 @@ import { Button } from '../../../shared/ui/button/button';
 @Component({
   imports: [Button],
   selector: 'app-admin-dashboard-page',
-  styleUrl: './admin-dashboard-page.scss',
   templateUrl: './admin-dashboard-page.html',
 })
 export class AdminDashboardPage {

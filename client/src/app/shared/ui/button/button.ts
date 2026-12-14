@@ -3,7 +3,6 @@ import { booleanAttribute, Component, input } from '@angular/core';
 @Component({
   imports: [],
   selector: 'app-button',
-  styleUrl: './button.scss',
   templateUrl: './button.html',
   host: { '[class.block]': 'fullWidth()' },
 })

@@ -7,7 +7,6 @@ import { Button } from '../../../shared/ui/button/button';
 @Component({
   imports: [ReactiveFormsModule, Button],
   selector: 'app-admin-login-page',
-  styleUrl: './admin-login-page.scss',
   templateUrl: './admin-login-page.html',
 })
 export class AdminLoginPage {
