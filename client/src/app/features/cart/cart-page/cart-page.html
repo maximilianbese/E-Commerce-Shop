@@ -3,6 +3,11 @@
 
   @if (cartService.count() === 0) {
     <p class="py-5">Dein Warenkorb ist leer.</p>
+    <a
+      routerLink="/shop"
+      class="inline-block text-center bg-brand hover:bg-brand-dark text-white font-bold py-3 px-6 rounded-lg"
+      >Zum Shop</a
+    >
   } @else {
     <ul class="pt-3">
       @for (item of cartService.items(); track cartService.keyOf(item)) {
@@ -30,7 +35,16 @@
                 aria-label="Entfernen"
                 class="shrink-0 p-1 text-brand hover:text-brand-dark"
               >
-                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg
+                  class="size-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
                   <path d="M3 6h18" />
                   <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
                   <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
@@ -70,10 +84,16 @@
       <span>{{ cartService.total() | currency: 'EUR' }}</span>
     </p>
 
-    <a
-      routerLink="/kasse"
-      class="block w-full sm:w-fit sm:ml-auto mt-5 text-center bg-brand hover:bg-brand-dark text-white font-bold py-3 px-6 rounded-lg"
-      >Zur Kasse</a
-    >
+    <div class="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-center gap-4 mt-5">
+      <a routerLink="/shop" class="text-center font-bold text-brand hover:text-brand-dark">
+        ← Weiter einkaufen
+      </a>
+
+      <a
+        routerLink="/kasse"
+        class="block text-center bg-brand hover:bg-brand-dark text-white font-bold py-3 px-6 rounded-lg"
+        >Zur Kasse</a
+      >
+    </div>
   }
 </main>
