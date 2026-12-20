@@ -22,8 +22,9 @@ Ein Online-Shop für handgemachte Deko aus Raysin, bedruckte Kerzen und Plotter-
 - [x] Varianten werden im Warenkorb getrennt geführt
 - [x] Warenkorb bleibt nach dem Neuladen erhalten (localStorage)
 - [x] Rückmeldung beim Hinzufügen: kurze Meldung unten (Toast) und die Tasche im Header hüpft
-- [x] Kasse mit Bestellübersicht aller Artikel direkt vor dem Bestell-Knopf, mit „Ändern“ zurück in den Warenkorb
-- [x] Kasse mit Prüfung der Eingaben (Name, E-Mail, Adresse)
+- [x] Kasse in Schritten (Warenkorb → Kasse → Fertig) mit Karten für Kontakt, Lieferadresse, Versand und Zahlung
+- [x] Bestellübersicht rechts mit Mengen-Bläschen, Zwischensumme, Versand und Gesamt direkt vor „Zahlungspflichtig bestellen“, „Ändern“ öffnet den Warenkorb
+- [x] Prüfung der Eingaben (E-Mail, Vor- und Nachname, Adresse)
 
 ### Allgemein
 - [x] Für Handys optimiert (2-Spalten-Raster, wischbare Filter, handyfreundliche Kasse)
@@ -88,7 +89,9 @@ Außerdem in Supabase unter *Authentication* die Option **„Allow new users to 
 
 Bei jedem Push auf `main` baut GitHub Actions das Projekt (`.github/workflows/deploy.yml`) und lädt den Inhalt von `client/dist/client/browser/` per FTPS auf den Netcup-Webspace. Die Zugangsdaten liegen als Repository-Secrets (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`). Die `.htaccess` in `client/public/` leitet alle Adressen auf `index.html` um, damit Unterseiten auch nach dem Neuladen funktionieren.
 
-Die Demo ist per `noindex` von Suchmaschinen ausgeschlossen. Vor dem echten Start: `noindex` und Demo-Hinweis entfernen, Rechtstexte der Kundin eintragen, Bestell-Knopf in „Zahlungspflichtig bestellen“ umbenennen (§ 312j BGB).
+Die Demo ist per `noindex` von Suchmaschinen ausgeschlossen. Vor dem echten Start: `noindex` und Demo-Hinweis entfernen, Rechtstexte der Kundin eintragen.
+
+**Platzhalter, die die Kundin bestätigen muss** (in `client/src/app/features/checkout/shipping-options.ts` und `order-summary.html`): Versandkosten (4,90 €), Abholung in Lübbecke, kostenloser Versand ab einem Betrag?, Hinweis „inkl. MwSt.“ oder Kleinunternehmerregelung (§ 19 UStG), Zahlungsarten.
 
 ## Ordnerstruktur
 
@@ -106,7 +109,7 @@ client/src/app/
     ├── home/               # Startseite
     ├── shop/               # Shop-Seite, Produktkarte, Detailseite, Maße
     ├── cart/               # Warenkorb-Schublade und Warenkorb-Zeile (auch an der Kasse benutzt)
-    ├── checkout/           # Kasse mit Bestellformular
+    ├── checkout/           # Kasse: Schritte, Formular, Bestellübersicht, Versandarten
     ├── admin/              # Anmeldung und Admin-Bereich
     └── legal/              # Impressum, Datenschutz
 

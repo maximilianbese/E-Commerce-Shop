@@ -1,0 +1,49 @@
+<section
+  aria-labelledby="order-summary-title"
+  class="bg-surface/60 rounded-2xl p-5 flex flex-col gap-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-8rem)]"
+>
+  <div class="flex justify-between items-center">
+    <h2 id="order-summary-title" class="text-2xl font-heading text-brand-dark font-semibold">
+      Deine Bestellung
+    </h2>
+    <button
+      type="button"
+      (click)="cartDrawer.open()"
+      class="text-sm font-bold text-brand hover:text-brand-dark"
+    >
+      Ändern
+    </button>
+  </div>
+
+  <ul
+    class="flex flex-col gap-4 pt-2 lg:min-h-0 lg:overflow-y-auto lg:pr-3 [scrollbar-width:thin] [scrollbar-color:var(--color-brand)_transparent]"
+  >
+    @for (item of cartService.items(); track cartService.keyOf(item)) {
+      <li>
+        <app-cart-item-row [item]="item" />
+      </li>
+    }
+  </ul>
+
+  <dl class="flex flex-col gap-1 border-t border-surface pt-4 text-sm">
+    <div class="flex justify-between">
+      <dt>Zwischensumme</dt>
+      <dd>{{ cartService.total() | currency: 'EUR' }}</dd>
+    </div>
+    <div class="flex justify-between">
+      <dt>Versand</dt>
+      <dd>{{ shippingPrice() === 0 ? 'kostenlos' : (shippingPrice() | currency: 'EUR') }}</dd>
+    </div>
+    <div class="flex justify-between items-baseline border-t border-surface mt-3 pt-3">
+      <dt class="text-lg font-bold">Gesamt</dt>
+      <dd class="text-2xl font-bold">{{ total() | currency: 'EUR' }}</dd>
+    </div>
+    <p class="text-xs text-foreground/60">inkl. MwSt.</p>
+  </dl>
+
+  <app-button fullWidth>Zahlungspflichtig bestellen</app-button>
+
+  <p class="text-center text-xs text-foreground/60">
+    Demo-Shop: Es wird nichts bestellt, bezahlt oder gespeichert.
+  </p>
+</section>
